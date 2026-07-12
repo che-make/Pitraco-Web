@@ -114,6 +114,10 @@
   ol.steps li:last-child::after{display:none}
   ol.steps h4{margin:.3rem 0 .3rem;font-size:1.05rem}
   ol.steps p{margin:.2rem 0;color:var(--muted)}
+  .note{display:flex;gap:9px;align-items:flex-start;background:rgba(56,189,248,.09);
+    border:1px solid rgba(56,189,248,.3);border-radius:10px;padding:10px 13px;
+    margin:10px 0 0!important;color:var(--text)!important;font-size:.92rem;line-height:1.5}
+  .note svg.lucide{width:1.15em;height:1.15em;color:var(--accent2);margin-top:.16em}
 
   code,.mono{font-family:ui-monospace,"SF Mono",Consolas,monospace}
   .codeblock{background:#0a0d13;border:1px solid var(--border);border-radius:10px;
@@ -237,6 +241,7 @@
         <li><h4>Añade el servidor</h4><p>Multijugador → Añadir servidor → IP: <span class="cmd">pitraco.modpack.gg</span></p></li>
         <li><h4>Verifica la huella de AutoModpack</h4>
           <p>En la primera conexión te pedirá <b>verificar la huella del servidor</b>. Confirma que coincide con la de abajo y deja que descargue/actualice el modpack.</p>
+          <p class="note"><i data-lucide="info"></i><span><b>¿Elegiste el Método A?</b> Este paso <b>no te aparecerá</b>: el modpack del Método A ya incluye la carpeta de AutoModpack de Chema, que <b>ya ha pasado esta verificación</b>. Puedes saltar directamente al siguiente paso.</span></p>
         </li>
         <li><h4>Verifícate (whitelist por Discord)</h4>
           <p>La primera vez el servidor te <b>desconectará y te dará un código</b> — es normal. Copia el código y, en el Discord del servidor, escribe <span class="cmd">/verify TU_CÓDIGO</span> (o mándaselo por DM al bot).</p>
