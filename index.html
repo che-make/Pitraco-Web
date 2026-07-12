@@ -14,9 +14,9 @@
     --shadow:0 10px 30px rgba(0,0,0,.35);
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;background:var(--bg)}
   body{
-    margin:0; background:var(--bg); color:var(--text);
+    margin:0; background:transparent; color:var(--text);
     font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     line-height:1.6; -webkit-font-smoothing:antialiased;
   }
@@ -24,13 +24,33 @@
   .wrap{max-width:900px;margin:0 auto;padding:0 20px}
   .pixel{image-rendering:pixelated}
 
+  /* ANIMATED SVG PATTERN BACKGROUND */
+  .bg-anim{
+    position:fixed; top:-88px; left:-88px;
+    width:calc(100% + 176px); height:calc(100% + 176px);
+    z-index:-1; pointer-events:none;
+    animation:bgdrift 28s linear infinite; will-change:transform;
+  }
+  @keyframes bgdrift{ from{transform:translate(0,0)} to{transform:translate(88px,88px)} }
+
+  /* LUCIDE ICONS */
+  svg.lucide{stroke-width:2;flex-shrink:0}
+  h2 svg.lucide{width:1.3em;height:1.3em;color:var(--accent)}
+  .req li svg.lucide{width:1.25em;height:1.25em;color:var(--accent);margin-top:.18em}
+  .badge svg.lucide{width:1em;height:1em;vertical-align:-.16em;margin-right:.35em;color:var(--accent)}
+  .btn svg.lucide{width:1em;height:1em;vertical-align:-.15em;margin-left:.25em}
+  .callout svg.lucide{width:1.25em;height:1.25em;vertical-align:-.28em;margin-right:.2em;color:var(--warn)}
+  .trouble li svg.lucide{width:1.1em;height:1.1em;vertical-align:-.2em;margin-right:.35em;color:var(--danger)}
+  .card h3 svg.lucide{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.4em;color:var(--accent)}
+  ol.steps h4 svg.lucide{width:1.1em;height:1.1em;vertical-align:-.2em;margin-left:.2em;color:var(--accent)}
+  .footer svg.lucide{width:1em;height:1em;vertical-align:-.18em;color:var(--danger)}
+
   /* HERO */
   header.hero{
     position:relative; overflow:hidden;
     background:
       radial-gradient(1200px 500px at 80% -10%, rgba(92,219,125,.15), transparent 60%),
-      radial-gradient(900px 400px at 0% 0%, rgba(56,189,248,.12), transparent 55%),
-      linear-gradient(180deg,#0d1119,#0b0e14);
+      radial-gradient(900px 400px at 0% 0%, rgba(56,189,248,.12), transparent 55%);
     border-bottom:1px solid var(--border);
     padding:56px 0 40px;
   }
@@ -41,7 +61,7 @@
   .tagline{color:var(--muted);margin:.2rem 0 0}
   .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
   .badge{background:var(--surface2);border:1px solid var(--border);color:var(--text);
-    padding:6px 12px;border-radius:999px;font-size:.85rem;font-weight:600}
+    padding:6px 12px;border-radius:999px;font-size:.85rem;font-weight:600;display:inline-flex;align-items:center}
   .badge.ok{color:var(--accent);border-color:rgba(92,219,125,.4)}
 
   /* connection card */
@@ -56,33 +76,29 @@
   .copybtn.copied{border-color:var(--accent);color:var(--accent)}
 
   /* SECTIONS */
-  main{padding:8px 0 60px}
+  main{position:relative;z-index:1;padding:8px 0 60px}
   section{padding:34px 0;border-bottom:1px solid var(--border)}
   section:last-child{border-bottom:0}
   h2{font-size:1.5rem;margin:0 0 6px;display:flex;align-items:center;gap:10px}
-  h2 .em{font-size:1.4rem}
   .lead{color:var(--muted);margin:0 0 18px}
 
   .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
     padding:20px;box-shadow:var(--shadow)}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   @media(max-width:680px){.grid2{grid-template-columns:1fr}}
-  .card h3{margin:.2rem 0 .4rem;font-size:1.15rem}
+  .card h3{margin:.2rem 0 .4rem;font-size:1.15rem;display:flex;align-items:center}
   .tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.06em;
     text-transform:uppercase;padding:3px 9px;border-radius:999px;margin-bottom:8px}
   .tag.rec{background:rgba(92,219,125,.15);color:var(--accent);border:1px solid rgba(92,219,125,.35)}
   .tag.alt{background:rgba(56,189,248,.13);color:var(--accent2);border:1px solid rgba(56,189,248,.35)}
 
-  .btn{display:inline-block;margin-top:12px;background:var(--accent);color:#06210f;
+  .btn{display:inline-flex;align-items:center;margin-top:12px;background:var(--accent);color:#06210f;
     text-decoration:none;font-weight:800;padding:11px 18px;border-radius:11px;transition:.15s}
   .btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
-  .btn.ghost{background:transparent;color:var(--accent2);border:1px solid var(--border)}
-  .btn.pending{background:var(--surface2);color:var(--warn);border:1px dashed var(--warn);cursor:not-allowed}
 
   ul.req{list-style:none;padding:0;margin:0}
   ul.req li{padding:10px 0;border-bottom:1px solid var(--border);display:flex;gap:12px;align-items:flex-start}
   ul.req li:last-child{border-bottom:0}
-  ul.req .ic{font-size:1.2rem;line-height:1.4}
 
   .callout{border-radius:14px;padding:16px 18px;border:1px solid;margin-top:16px}
   .callout.premium{background:rgba(251,191,36,.08);border-color:rgba(251,191,36,.4)}
@@ -105,12 +121,33 @@
   .codeblock code{color:var(--accent);word-break:break-all}
   .cmd{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:2px 8px;color:var(--accent2);font-weight:600}
 
-  .trouble li{margin:8px 0}
-  .footer{padding:30px 0 60px;color:var(--muted);text-align:center}
-  .heart{color:var(--danger)}
+  .trouble{list-style:none;padding:0;margin:0}
+  .trouble li{margin:10px 0;display:flex;align-items:flex-start}
+  .footer{position:relative;z-index:1;padding:30px 0 60px;color:var(--muted);text-align:center}
+
+  @media (prefers-reduced-motion: reduce){
+    .bg-anim{animation:none}
+    .btn:hover{transform:none}
+    html{scroll-behavior:auto}
+  }
 </style>
 </head>
 <body>
+
+<div class="bg-anim" aria-hidden="true">
+  <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+    <defs>
+      <pattern id="pitpat" width="88" height="88" patternUnits="userSpaceOnUse">
+        <path d="M22 15v14M15 22h14" stroke="#5cdb7d" stroke-width="1.5" stroke-linecap="round" opacity="0.12"/>
+        <path d="M66 59v14M59 66h14" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" opacity="0.12"/>
+        <rect x="60" y="16" width="6" height="6" rx="1" fill="#5cdb7d" opacity="0.10" transform="rotate(45 63 19)"/>
+        <rect x="16" y="60" width="6" height="6" rx="1" fill="#38bdf8" opacity="0.10" transform="rotate(45 19 63)"/>
+        <circle cx="44" cy="44" r="1.5" fill="#5cdb7d" opacity="0.16"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#pitpat)"/>
+  </svg>
+</div>
 
 <header class="hero">
   <div class="wrap">
@@ -122,8 +159,8 @@
       </div>
     </div>
     <div class="badges">
-      <span class="badge ok">✔ Premium</span>
-      <span class="badge">Minecraft <b>1.21.1</b></span>
+      <span class="badge ok"><i data-lucide="check"></i>Premium</span>
+      <span class="badge">Minecraft <b>&nbsp;1.21.1</b></span>
       <span class="badge">NeoForge 21.1.235</span>
       <span class="badge">AutoModpack</span>
     </div>
@@ -142,57 +179,58 @@
 
   <!-- REQUISITOS -->
   <section id="requisitos">
-    <h2><span class="em">✅</span> Requisitos</h2>
+    <h2><i data-lucide="circle-check"></i> Requisitos</h2>
     <p class="lead">Léelos antes de empezar. Sin ellos no podrás entrar.</p>
     <div class="card">
       <ul class="req">
-        <li><span class="ic">💎</span><div><b>Minecraft Java oficial (premium).</b> El servidor es premium, así que necesitas tener el juego <b>comprado de forma oficial</b>. No se admiten cuentas no oficiales.</div></li>
-        <li><span class="ic">🧩</span><div><b>Versión 1.21.1</b> con <b>NeoForge</b> y el <b>modpack</b> instalados (ver abajo).</div></li>
-        <li><span class="ic">🎭</span><div>Estar en el <b>Discord</b> del servidor y tener el rol <b>«Minecraft Premium»</b>.</div></li>
-        <li><span class="ic">🔗</span><div><b>Verificar tu cuenta</b> en Discord (se explica en los pasos).</div></li>
+        <li><i data-lucide="gem"></i><div><b>Minecraft Java oficial (premium).</b> El servidor es premium, así que necesitas tener el juego <b>comprado de forma oficial</b>. No se admiten cuentas no oficiales.</div></li>
+        <li><i data-lucide="puzzle"></i><div><b>Versión 1.21.1</b> con <b>NeoForge</b> y el <b>modpack</b> instalados (ver abajo).</div></li>
+        <li><i data-lucide="users"></i><div>Estar en el <b>Discord</b> del servidor y tener el rol <b>«Minecraft Premium»</b>.</div></li>
+        <li><i data-lucide="link"></i><div><b>Verificar tu cuenta</b> en Discord (se explica en los pasos).</div></li>
       </ul>
       <div class="callout premium">
-        💶 El rol <b>«Minecraft Premium»</b> se otorga <b>solo a quien haga un Bizum de 2 €</b> al número
-        <span class="bizum">+34 658 986 903</span>. Una vez hecho, se te asigna el rol.
+        <i data-lucide="euro"></i> El rol <b>«Minecraft Premium»</b> se otorga <b>solo a quien haga un Bizum de 2 €</b> al número
+        <span class="bizum">+34 658 986 903</span>. <b>Después de hacer el Bizum, avisa a Chema por Discord</b> para que confirme que lo ha recibido y te asigne el rol.
       </div>
     </div>
   </section>
 
   <!-- INSTALACIÓN -->
   <section id="instalacion">
-    <h2><span class="em">📥</span> Paso 1 · Instala el modpack</h2>
+    <h2><i data-lucide="download"></i> Paso 1 · Instala el modpack</h2>
     <p class="lead">Elige <b>uno</b> de los dos métodos.</p>
     <div class="grid2">
       <div class="card">
         <span class="tag rec">Recomendado</span>
         <h3>Método A · Modpack completo</h3>
         <p class="lead">El pack de Modrinth ya listo. Instálalo con la <a href="https://modrinth.com/app" target="_blank" rel="noopener">Modrinth App</a> (importa el pack). Quedará en <b>1.21.1 + NeoForge</b>.</p>
-        <a class="btn" href="https://drive.google.com/drive/folders/1viuGEFqaPICVzwLcoOxlFE_Dkx0-JeJ3?usp=sharing" target="_blank" rel="noopener">Descargar modpack ↗</a>
+        <a class="btn" href="https://drive.google.com/drive/folders/1viuGEFqaPICVzwLcoOxlFE_Dkx0-JeJ3?usp=sharing" target="_blank" rel="noopener">Descargar modpack <i data-lucide="external-link"></i></a>
       </div>
       <div class="card">
         <span class="tag alt">Alternativo · mínimo</span>
         <h3>Método B · NeoForge + AutoModpack</h3>
         <p class="lead">Instala solo lo justo y AutoModpack descarga el resto al entrar. Instala <b>NeoForge 21.1.235</b> (MC 1.21.1) y pon el <b>AutoModpack</b> en tu carpeta <code>mods</code>.</p>
-        <a class="btn" href="https://drive.google.com/drive/folders/12xkXOcdusNif7cAdTlLeFfPkHYd802W8?usp=sharing" target="_blank" rel="noopener">Descargar NeoForge + AutoModpack ↗</a>
+        <a class="btn" href="https://drive.google.com/drive/folders/12xkXOcdusNif7cAdTlLeFfPkHYd802W8?usp=sharing" target="_blank" rel="noopener">Descargar NeoForge + AutoModpack <i data-lucide="external-link"></i></a>
       </div>
     </div>
   </section>
 
   <!-- ACCESO -->
   <section id="acceso">
-    <h2><span class="em">🎟️</span> Paso 2 · Consigue el acceso</h2>
+    <h2><i data-lucide="ticket"></i> Paso 2 · Consigue el acceso</h2>
     <div class="card">
       <ol class="steps">
         <li><h4>Únete al Discord del servidor</h4><p>Es donde se gestiona el acceso y el soporte.</p></li>
         <li><h4>Haz el Bizum de 2 €</h4><p>Al número <span class="bizum">+34 658 986 903</span>.</p></li>
-        <li><h4>Recibe el rol «Minecraft Premium»</h4><p>Es obligatorio para poder entrar al servidor.</p></li>
+        <li><h4>Avisa a Chema por Discord</h4><p>Mándale un mensaje para que <b>confirme que ha recibido el Bizum</b>. Sin este aviso no sabrá que has pagado.</p></li>
+        <li><h4>Recibe el rol «Minecraft Premium»</h4><p>Chema te lo asigna tras confirmar el pago. Con ese rol ya puedes entrar.</p></li>
       </ol>
     </div>
   </section>
 
   <!-- ENTRAR -->
   <section id="entrar">
-    <h2><span class="em">🎮</span> Paso 3 · Entra al servidor</h2>
+    <h2><i data-lucide="gamepad-2"></i> Paso 3 · Entra al servidor</h2>
     <div class="card">
       <ol class="steps">
         <li><h4>Abre Minecraft con el modpack (1.21.1)</h4><p>Con el Método A o B ya instalado.</p></li>
@@ -203,7 +241,7 @@
         <li><h4>Verifícate (whitelist por Discord)</h4>
           <p>La primera vez el servidor te <b>desconectará y te dará un código</b> — es normal. Copia el código y, en el Discord del servidor, escribe <span class="cmd">/verify TU_CÓDIGO</span> (o mándaselo por DM al bot).</p>
         </li>
-        <li><h4>¡Vuelve a entrar y a jugar! 🎉</h4><p>Una vez verificado y con el rol, ya tienes acceso.</p></li>
+        <li><h4>¡Vuelve a entrar y a jugar! <i data-lucide="party-popper"></i></h4><p>Una vez verificado y con el rol, ya tienes acceso.</p></li>
       </ol>
     </div>
 
@@ -219,25 +257,25 @@
 
   <!-- PROBLEMAS -->
   <section id="problemas">
-    <h2><span class="em">🔐</span> ¿No puedes entrar?</h2>
+    <h2><i data-lucide="shield-alert"></i> ¿No puedes entrar?</h2>
     <div class="card">
       <ul class="trouble">
-        <li>❌ <b>No tienes Minecraft premium/oficial</b> → el servidor no te dejará.</li>
-        <li>❌ <b>No tienes el rol «Minecraft Premium»</b> en Discord → hazlo con el Bizum de 2 €.</li>
-        <li>❌ <b>No te has verificado</b> → usa <span class="cmd">/verify &lt;código&gt;</span> en el Discord.</li>
-        <li>❌ <b>Versión incorrecta</b> → tiene que ser <b>1.21.1</b> con el modpack.</li>
+        <li><i data-lucide="circle-x"></i><div><b>No tienes Minecraft premium/oficial</b> → el servidor no te dejará.</div></li>
+        <li><i data-lucide="circle-x"></i><div><b>No tienes el rol «Minecraft Premium»</b> → haz el Bizum de 2 € y avisa a Chema para que te lo dé.</div></li>
+        <li><i data-lucide="circle-x"></i><div><b>No te has verificado</b> → usa <span class="cmd">/verify &lt;código&gt;</span> en el Discord.</div></li>
+        <li><i data-lucide="circle-x"></i><div><b>Versión incorrecta</b> → tiene que ser <b>1.21.1</b> con el modpack.</div></li>
       </ul>
     </div>
   </section>
 
   <!-- EXTRAS -->
   <section id="extras">
-    <h2><span class="em">✨</span> Extras del servidor</h2>
+    <h2><i data-lucide="sparkles"></i> Extras del servidor</h2>
     <div class="grid2">
-      <div class="card"><h3>🎙️ Chat de voz</h3><p class="lead">Simple Voice Chat: habla por proximidad dentro del juego.</p></div>
-      <div class="card"><h3>📷 Webcam</h3><p class="lead">Comparte cámara en el juego con el mod incluido.</p></div>
-      <div class="card"><h3>💬 Puente con Discord</h3><p class="lead">El chat del juego se ve en Discord y viceversa.</p></div>
-      <div class="card"><h3>🌍 Mundo con mods</h3><p class="lead">Biomas, estructuras, mobs y contenido nuevo por explorar.</p></div>
+      <div class="card"><h3><i data-lucide="mic"></i>Chat de voz</h3><p class="lead">Simple Voice Chat: habla por proximidad dentro del juego.</p></div>
+      <div class="card"><h3><i data-lucide="video"></i>Webcam</h3><p class="lead">Comparte cámara en el juego con el mod incluido.</p></div>
+      <div class="card"><h3><i data-lucide="message-circle"></i>Puente con Discord</h3><p class="lead">El chat del juego se ve en Discord y viceversa.</p></div>
+      <div class="card"><h3><i data-lucide="globe"></i>Mundo con mods</h3><p class="lead">Biomas, estructuras, mobs y contenido nuevo por explorar.</p></div>
     </div>
   </section>
 
@@ -245,7 +283,7 @@
 
 <div class="footer wrap">
   <p>¿Dudas para entrar? Pregunta en el <b>Discord del servidor</b>.</p>
-  <p style="opacity:.6;font-size:.85rem">Servidor Pitraco · Minecraft 1.21.1 · Hecho con <span class="heart">♥</span></p>
+  <p style="opacity:.6;font-size:.85rem">Servidor Pitraco · Minecraft 1.21.1 · Hecho con <i data-lucide="heart"></i></p>
 </div>
 
 <script>
@@ -261,5 +299,7 @@
     });
   });
 </script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>lucide.createIcons();</script>
 </body>
 </html>
